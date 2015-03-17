@@ -25,10 +25,14 @@ published _service_ without requiring additional plugins.
 
 ## OPTIONS ##
 The following command line parameters control the operation of the daemon:
+
   * **-b** | **--background**`[`=_pidfile_]
+
 Launch **shellinaboxd** as a background daemon process. Optionally, write the
 process id to _pidfile_.
+
   * **-c** | **--cert**=_certdir_
+
 If built with SSL/TLS support enabled, the daemon will look in _certdir_
 for any certificates. If unspecified, this defaults to the current
 working directory.
@@ -36,7 +40,7 @@ working directory.
 If the browser negotiated a **Server Name Identification** the daemon will
 look for a matching _certificate-_<b>SERVERNAME</b>.pem_file. This allows
 for virtual hosting of multiple server names on the same IP address and port.
->_
+
 If no **SNI** handshake took place, it falls back on using the certificate in the
 _certificate.pem_ file.
 
@@ -54,18 +58,24 @@ certificate and then allow the user the option of accepting the
 certificate. Due to this usability problem, and due to the perceived
 security implications, the use of auto-generated self-signed
 certificates is intended for testing or in intranet deployments, only.
+
   * **--cert-fd**=_fd_
+
 Instead of providing a **--cert** directory, it is also possible to provide a
 filedescriptor _fd_ where the certificate and key can be retrieved. While this
 option disables **SNI** support, it does offer an alternative solution for
 securely providing the private key data to the daemon.
+
   * **--css**=_filename_
+
 Sometimes, it is not necessary to replace the entire style sheet using
 the **--static-file** option. But instead a small incremental change should be
 made to the visual appearance of the terminal. The **--css** option provides a
 means to append additional style rules to the end of the default **styles.css**
 sheet. More than one **--css** option can be given on the same command line.
+
   * **--cgi**`[`=_portrange_]
+
 Instead of running **shellinaboxd** as a permanent process, it can be demand-loaded
 as a CGI web server extension. When doing so, it will spawn a server that lives for
 the duration of the user's session. If an optional _portrange_ of the
@@ -78,10 +88,14 @@ and **--port** options.
 In order to be useful as a CGI script, the **shellinaboxd** binary probably will have
 to be made **setuid-root**. This is currently a discouraged configuration. Use with
 care.
+
   * **-d** | **--debug**
+
 Enables debugging mode, resulting in lots of log messages on _stderr_. This
 option is mutually exclusive with **--quiet** and **--verbose**.
+
   * **-f** | **--static-file=**_url_:_file_
+
 The daemon serves various built-in resources from URLs underneath the _service_
 mount points. One or more **--static-file** options allow for overriding these
 resources with customized externally provided _files_. The _url_ can either be
@@ -90,11 +104,13 @@ built-in resource for one specific _service_, whereas in the latter case it
 overrides resources for each defined _service_.
 
 The following resources are available for customization:
-    * **beep.wav** audio sample that gets played whenever the terminal BEL is sounded.
-    * **favicon.ico** favicon image file that is displayed in the browser's navigation bar.
-    * **ShellInABox.js** JavaScript file implementing the AJAX terminal emulator.
-    * **styles.css** CSS style file that controls the visual appearance of the terminal.
-    * **print-styles.css** CSS style file that controls the  visual  appearance of printed pages when using the VT100 transparent printing feature.
+
+  * **beep.wav** audio sample that gets played whenever the terminal BEL is sounded.
+  * **favicon.ico** favicon image file that is displayed in the browser's navigation bar.
+  * **ShellInABox.js** JavaScript file implementing the AJAX terminal emulator.
+  * **styles.css** CSS style file that controls the visual appearance of the terminal.
+  * **print-styles.css** CSS style file that controls the  visual  appearance of printed pages when using the VT100 transparent printing feature.
+
 It is not recommended to override the root HTML page for a particular
 _service_. Instead, move the service to an anonymous URL and serve a
 _static-file_ that references the _service_ in an _`<iframe>`_.
@@ -103,7 +119,9 @@ Instead of a _file_, it is possible to provide the name of a directory. This
 turns **shellinaboxd** into a simple web server that publishes all of the files
 in that particular directory. This option can be helpful when publishing a more
 complex root HTML page.
+
   * **-g** | **--group=**_gid_
+
 When started as **root**, the server drops most privileges at start up. Unless
 overridden by the **--group** option, it switches to **nogroup**.
 
@@ -111,40 +129,53 @@ When already running as an unprivileged user, group changes are not possible.
 
 If running with SSL/TLS support enabled, the certificates must be accessible to
 the unprivileged user and/or group that the daemon runs as.
+
   * **-h** | **--help**
+
 Display a brief usage message showing the valid command line parameters.
+
   * **--linkify**=`[`**none**|**normal**|**aggressive**]
+
 the daemon attempts to recognize URLs in the terminal output and
 makes them clickable. This is not neccessarily a fool-proof pro‐
 cess and both false negatives and false positives are possible. By
-default, only URLs starting with a well known protocol of **http**://, **https**://, **ftp**://, or **mailto**: are recognized.  In **aggressive** mode,
+default, only URLs starting with a well known protocol of **http**://,
+**https**://, **ftp**://, or **mailto**: are recognized.  In **aggressive** mode,
 anything that looks like a hostname, URL or e-mail address is
 recognized, even if not preceded by a protocol.
+
   * **--localhost-only**
+
 Normally, **shellinaboxd** listens on all available network interfaces.
 When operating behind a reverse-proxy that is not always desirable.
 This command line option tells the daemon to only listen on the loopback
 interface.
+
   * **-n** | **--numeric**
+
 When running in **--verbose** mode, the daemon prints an _Apache_-style log file
 to _stderr_. By default, host names of peers get resolved before logging them. As
 DNS look-ups can be expensive, it is possible to request logging of numeric IP
 addresses, instead.
+
   * **--pidfile=**_pidfile_
+
 The  shellinaboxd  daemon  can  be configured to store its process identifier in
 _pidfile_.
 
   * **-p** | **--port=**_port_
+
 Unless overridden by this option, the web server listens on port 4200 for incoming
 HTTP and HTTPS requests.
 **shellinaboxd** can distinguish between SSL/TLS requests and unencrypted
 requests. It also knows how to negotiate **Server Name Identification**, allowing
 the use of a single port for all types of requests even when virtual hosting.
+
   * **-s** | **--service=**_service_
+
 One or more services can be registered on different URL paths:
 
 _SERVICE_ := `<url-path>` ':' _APPLICATION_
-
 
 There is a pre-defined _application_, 'LOGIN', which causes the daemon to
 invoke **/bin/login** requesting the user's name and password, and starting his
@@ -160,7 +191,6 @@ Alternatively, an _application_ can be specified by providing a
 _user_ description, a working directory, and a command line:
 
 _APPLICATION_ := 'LOGIN' | 'SSH' `[` ':' `<host>` `]` | _USER_ ':' _CWD_ ':' _CMD_
-
 
 The keyword 'AUTH' indicates that the _user_ information should be requested
 interactively, instead of being provided as part of the _service_
@@ -181,7 +211,6 @@ an arbitrary command line:
 
 _CMD_ := 'SHELL' : `<cmdline>`
 
-
 The `<cmdline>` supports expansion of variables of the form ${VAR}.
 Supported variables are:
     * **${columns}** number of columns.
@@ -193,6 +222,7 @@ Supported variables are:
     * **${uid}**     numeric user id.
     * **${url}**     the URL that serves the terminal session.
     * **${user}**    user name.
+
 Other than the default environment variables of **$TERM**, **$COLUMNS** and **$LINES**,
 services can have environment variables passed to them, by preceding
 the `<cmdline>` with space separated variable assignments of the form _KEY_=_VALUE_.
@@ -208,26 +238,36 @@ If no explicit **--service** has been requested, **shellinaboxd** defaults to
 attaching the default service to the root directory of the web server. For **root**,
 this is **/bin/login**, and for unprivileged users, this is **ssh localhost**. This is
 equivalent to saying **--service=/:LOGIN**, or **--service=/:SSH**, respectively.
+
   * **-t** | **--disable-ssl**
+
 By default, **shellinaboxd** redirectes all incoming HTTP requests to their
 equivalent HTTPS URLs. If promoting of connections to encrypted SSL/TLS sessions
 is undesired, this behavior can be disabled.
 
 This option is also useful during testing or for deployment in trusted intranets,
 if SSL certificates are unavailable.
+
   * **--disable-ssl-menu**
+
 If the user should not be able to switch between HTTP and HTTPS modes, this choice
 can be removed from the context menu. The user can still make this choice by directly
 going to the appropriate URL.
+
   * **-q** | **--quiet**
+
 Surpresses all messages to _stderr_. This option is mutually exclusive with **--debug**
 and**--verbose**.
+
   * **-u** | **--user=**_uid_
+
 If started as **root**, the server drops privileges by changing to **nobody**, unless
 the _uid_ has been overridden by this option.
 
 For more details, refer to the description of the **--group** option.
+
   * **--user-css=**_styles_
+
 The visual appearance of the terminal emulator can be customized
 through user-selectable style sheets. These style sheets will show
 up as options in the right-click context menu of the terminal emulator.
@@ -241,11 +281,9 @@ Multiple independent groups are separated by semicolons:
 
 _STYLES_ := _GROUP_ `{` `';'` _GROUP_ `}*`
 
-
 The members of a group are separated by commas:
 
 _GROUP_ := _OPTION_ `{` `','` _OPTION_ `}*`
-
 
 Groups with exactly one member are used for options that can be
 independently turned on and off.
@@ -258,16 +296,19 @@ should be turned on:
 
 _OPTION_ := `<label>` `':'` `[` `'-'` `|` `'+'` `]` `<css-file>`
 
-
 The user's selection of options will be persisted in a cookie.
 This  means, the default settings of options as passed on the command
 line only takes effect the very first time the user visits
 the terminal emulator in his browser. On all subsequent visits,
 the user's preferences take precedence.
+
   * **-v** | **--verbose**
+
 Enables logging of _Apache_-style log file to _stderr_. This option is mutually
 exclusive with **--debug** and **--quiet**.
+
   * **--version**
+
 Prints the version number of the binary and exits.
 
 ## CONFIGURATION ##
@@ -300,41 +341,61 @@ be enabled as well. In addition, the **--disable-ssl** might also be considered
 depending on the exact configuration details of the reverse proxy.
 
 ## EXAMPLES ##
+
   * **shellinaboxd**
+
 Attaches a web-enabled login shell to https://localhost:4200/. If the user connected
 without SSL, the session will automatically be promoted. Unless SSL certificates can
 be found in the current directory, the daemon will automatically generate suitable
 self-signed certificates. If the command was invoked by a non-root user, the daemon
 uses **ssh** instead of **/bin/login** for the session.
+
   * **shellinaboxd -t**
+
 Attaches a web-enabled login shell to http://localhost:4200/ with SSL/TLS support
 disabled.
+
   * **shellinaboxd -t -f beep.wav:/dev/null**
+
 Runs all services with the audible-bell permanently disabled.
+
   * **shellinaboxd -s /:SSH:_example.org_**
+
 The terminal connects to a **ssh** session on _example.org_.
+
   * **shellinaboxd -t -s /:AUTH:HOME:/bin/bash**
+
 Interactively request the user's name and password prior to launching
 a Bourne shell. This command can be run by unprivileged users. But if
 doing so, it only allows this particular user to log in.
+
   * **shellinaboxd -c certificates -g shellinaboxd**
+
 If the **certificates** directory exists and is writable by the **shellinaboxd**
 group, self-signed SSL certificates will be generated in this directory. Running
 this command as **root** allows any user on the system to log in
 at http://localhost:4200/. Sessions will automatically be promoted to SSL/TLS.
+
   * **shellinaboxd -t -s /:LOGIN -s /who:nobody:nogroup:/:w**
+
 In addition to the login shell at http://localhost:4200, show a list of currently
 logged in users when accessing http://localhost:4200/who. This command must be run
 as **root** in order to be able to change to **nobody**:**nogroup** as requested by
 the service description.
+
   * **shellinaboxd -t -s '/:root:root:/:wy60 -c /bin/login'**
+
 Instead of the standard **ANSI/VT100** terminal, publish a **Wyse 60** terminal.
 Again, this command should be run as **root**.
+
   * **shellinaboxd --css white-on-black.css**
+
 Loads the **white-on-black.css** style sheet from the current directory and
 appends it to the built-in **styles.css** sheet. This causes the terminal to
 always render white text on a black background.
+
   * **shellinaboxd --user-css Normal:+black-on-white.css,Reverse:-white-on-black.css**
+
 Allow the user to select whether they want text to be rendered normally
 or in reverse video. This command line option adds a new entry to the
 right-click context menu.
