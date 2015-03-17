@@ -1,17 +1,16 @@
 # shellinaboxd #
 ## SYNOPSIS ##
-sh
-```
-*shellinaboxd*  [ *-b* |    *--background*[=_pidfile_] ]    [ *-c* |    *--cert*=_certdir_ ]<br>
-[ *--cert-fd*=_fd_ ] [ *--css*=_filename_ ] [ -*-cgi*[=_portrange_] ] [ *-d* |<br>
-*--debug* ]  [ *-f* |  *--static-file*=_url_:_file_ ] [ *-g* | *--group*=_gid_ ]<br>
-[ *-h* |      *--help* ]      [ *--linkify*=[*none*|*normal*|*aggressive*] ]<br>
-[ *--localhost-only* ]  [ *--no-beep* ]  [ *-n* | *--numeric* ] [ *--pid-*<br>
-*file*=_pidfile_ ] [ *-p* | *--port*=_port_ ]  [ *-s* |  *--service*=_service_ ]<br>
-[ *-t* |  *--disable-ssl* ]  [ *--disable-ssl-menu* ] [ *-q* | *--quiet* ]<br>
-[ *-u* |  *--user*=_uid_ ]  [ *--user-css*=_styles_ ]  [ *-v* |  *--verbose* ]<br>
-[ *--version* ]<br>
-``` 
+
+    shellinaboxd  [ -b | --background[=pidfile] ] [ -c | --cert=certdir ]
+    [ --cert-fd=fd ] [ --css=filename ] [ --cgi[=portrange] ] [ -d | --debug ] 
+    [ -f | --static-file=url:file ] [ -g | --group=gid ] [ -h | --help ] 
+    [ --linkify=[none|normal|aggressive] ] [ --localhost-only ] [ --no-beep ] 
+    [ -n | --numeric ] [ --pid-file=pidfile ] [ -p | --port=port ] 
+    [ -s | --service=service ] [ -t | --disable-ssl ] [ --disable-ssl-menu ] 
+    [ -q | --quiet ] [ -u | --user=uid ] [ --user-css=styles ] [ -v | --verbose ]
+    [ --version ]
+
+``
 
 ## DESCRIPTION ##
 The **shellinaboxd** daemon implements a webserver that listens on the specified
