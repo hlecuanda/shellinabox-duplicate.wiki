@@ -413,7 +413,7 @@ lack of sufficient privileges to run a service, failure to find
 SSL/TLS certificates, and failure to write newly generated
 certificates to the certification directory.
 
-## "SEE ALSO" ##
+## SEE ALSO ##
 **chmod**(1), **last**(1), **login**(1), **sh**(1), **shells**(5), **openssl**(1SSL), **w**(1), **wy60**(1), **xterm**(1).
 
 ## SECURITY ##
@@ -434,48 +434,7 @@ options should be used to change to a dedicated user.
 
 Copyright (C) 2008-2009 by Markus Gutschke `<`_markus@shellinabox.com_`>`.
 
-This program is free software; you can redistribute it and/or modify
-it under the terms of the GNU General Public License version 2 as
-published by the Free Software Foundation.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program; if not, write to the Free Software
-Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307
-USA
-
-In addition to these license terms, the author grants the following
-additional rights:
-
-If you modify this program, or any covered work, by linking or
-combining it with the OpenSSL project's OpenSSL library (or a
-modified version of that library), containing parts covered by the
-terms of the OpenSSL or SSLeay licenses, the author
-grants you additional permission to convey the resulting work.
-Corresponding Source for a non-source form of such a combination
-shall include the source code for the parts of OpenSSL used as well
-as that of the covered work.
-
-You may at your option choose to remove this additional permission from
-the work, or from any part of it.
-
-If you would like to negotiate different licensing terms that are
-compatible for integration with other projects, please contact the
-author.
-
-If the OpenSSL system libraries can be found at run-time, they will be
-invoked by **shellinaboxd** to provide SSL/TLS support. The OpenSSL and SSLeay
-licenses require the following notices:
-
-This product includes software developed by the OpenSSL Project
-for use in the OpenSSL Toolkit. (http://www.openssl.org/)
-
-This product includes cryptographic software written by Eric Young
-(eay@cryptsoft.com)
+See the file LICENSE.md for the current Licensing Terms.
 
 ## BUGS ##
 
