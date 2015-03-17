@@ -1,6 +1,7 @@
 # shellinaboxd #
 ## SYNOPSIS ##
-<pre>
+sh
+```
 *shellinaboxd*  [ *-b* |    *--background*[=_pidfile_] ]    [ *-c* |    *--cert*=_certdir_ ]<br>
 [ *--cert-fd*=_fd_ ] [ *--css*=_filename_ ] [ -*-cgi*[=_portrange_] ] [ *-d* |<br>
 *--debug* ]  [ *-f* |  *--static-file*=_url_:_file_ ] [ *-g* | *--group*=_gid_ ]<br>
@@ -10,7 +11,7 @@
 [ *-t* |  *--disable-ssl* ]  [ *--disable-ssl-menu* ] [ *-q* | *--quiet* ]<br>
 [ *-u* |  *--user*=_uid_ ]  [ *--user-css*=_styles_ ]  [ *-v* |  *--verbose* ]<br>
 [ *--version* ]<br>
-</pre>
+``` 
 
 ## DESCRIPTION ##
 The **shellinaboxd** daemon implements a webserver that listens on the specified
