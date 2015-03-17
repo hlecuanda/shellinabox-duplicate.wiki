@@ -105,11 +105,11 @@ overrides resources for each defined _service_.
 
 The following resources are available for customization:
 
-  * **beep.wav** audio sample that gets played whenever the terminal BEL is sounded.
-  * **favicon.ico** favicon image file that is displayed in the browser's navigation bar.
-  * **ShellInABox.js** JavaScript file implementing the AJAX terminal emulator.
-  * **styles.css** CSS style file that controls the visual appearance of the terminal.
-  * **print-styles.css** CSS style file that controls the  visual  appearance of printed pages when using the VT100 transparent printing feature.
+    + **beep.wav** audio sample that gets played whenever the terminal BEL is sounded.
+    + **favicon.ico** favicon image file that is displayed in the browser's navigation bar.
+    + **ShellInABox.js** JavaScript file implementing the AJAX terminal emulator.
+    + **styles.css** CSS style file that controls the visual appearance of the terminal.
+    + **print-styles.css** CSS style file that controls the  visual  appearance of printed pages when using the VT100 transparent printing feature.
 
 It is not recommended to override the root HTML page for a particular
 _service_. Instead, move the service to an anonymous URL and serve a
